@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Across the table · a listening station</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <p class="context">Manhattan · Restaurant sound</p>
+          <h1>Across the table</h1>
+        </div>
+        <p class="intro">
+          Keep one voice in place. Turn the dial to hear how a different dining
+          room changes the conversation.
+        </p>
+      </header>
+      <section class="station" aria-label="Listening controls">
+        <div class="panel">
+          <div class="readout" aria-live="polite">
+            <p id="position"></p>
+            <h2 id="neighborhood"></h2>
+            <p id="mean"></p>
+          </div>
+          <button class="start" id="toggle" type="button">
+            Start listening</button
+          ><label class="solo"
+            ><input type="checkbox" id="solo" /> Hear the voice alone</label
+          >
+        </div>
+        <div class="hardware">
+          <div
+            id="dial"
+            role="slider"
+            aria-label="Neighborhood dial"
+            aria-valuemin="1"
+            aria-valuemax="6"
+            aria-orientation="horizontal"
+            tabindex="0"
+          >
+            <div class="knob"><b></b></div>
+          </div>
+          <div class="step">
+            <button
+              id="previous"
+              aria-label="Previous neighborhood"
+              type="button"
+            >
+              −</button
+            ><span>Turn one click</span
+            ><button id="next" aria-label="Next neighborhood" type="button">
+              +
+            </button>
+          </div>
+        </div>
+      </section>
+      <div role="group" aria-label="Choose a neighborhood" id="places"></div>
+      <p class="status" id="status" role="status"></p>
+      <details>
+        <summary>Audio transcript and data</summary>
+        <p>
+          “Listen to the voice at the next table. A glass touches the counter.
+          Someone opens the door. Even as more people gather, these words stay
+          at the same level.”
+        </p>
+        <p>
+          The voice and dining-room ambience were synthesized for this
+          demonstration. The dial uses neighbourhood averages from 2015–2017.
+          Their differences set the relative mix. Actual headphone volume
+          depends on the playback system.
+          <a href="https://www.scirp.org/pdf/JSS_2018080915301967.pdf#page=10"
+            >Gregory Scott, Table 2 (2018)</a
+          >.
+        </p>
+        <p>
+          Focus the dial and use the arrow keys to take one step. Home and End
+          select the endpoints.
+        </p>
+      </details>
+      <footer>
+        <a href="https://github.com/sqa2022/across-the-table"
+          >Source and test procedure</a
+        >
+      </footer>
+    </main>
+    <script type="module" src="./player.mjs"></script>
+  </body>
+</html>
